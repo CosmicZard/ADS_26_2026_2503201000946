@@ -1,77 +1,93 @@
-#include <bits/stdc++.h>
+#include <iostream>
 using namespace std;
-class Node
-{
-public:
-    int data;
-    Node *left;
-    Node *right;
 
-    Node(int val)
-    {
+struct Node {
+    int data;
+    Node *left, *right;
+
+    Node(int val) {
         data = val;
-        left = right = nullptr;
+        left = right = NULL;
     }
 };
-Node *insert(Node *root, int key)
-{
 
-    if (root == nullptr)
-        return new Node(key);
+Node* insert(Node* root, int val) {
+    if (root == NULL)
+        return new Node(val);
 
-    if (key == root->data)
-        return root;
-
-    if (key < root->data)
-        root->left = insert(root->left, key);
-
-    else
-        root->right = insert(root->right, key);
+    if (val < root->data)
+        root->left = insert(root->left, val);
+    else if (val > root->data)
+        root->right = insert(root->right, val);
 
     return root;
 }
 
-int main()
-{
+Node* findMin(Node* root) {
+    while (root && root->left != NULL)
+        root = root->left;
 
-    Node *root = new Node(2);
-    root->left = new Node(1);
-    root->right = new Node(3);
-    root->right->right = new Node(6);
+    return root;
+}
 
-    int key = 4;
+Node* deleteNode(Node* root, int val) {
+    if (root == NULL)
+        return NULL;
 
-    root = insert(root, key);
+    if (val < root->data)
+        root->left = deleteNode(root->left, val);
 
-    queue<Node *> q;
-    q.push(root);
+    else if (val > root->data)
+        root->right = deleteNode(root->right, val);
 
-    cout << "[";
-
-    bool first = true;
-
-    while (!q.empty())
-    {
-        Node *curr = q.front();
-        q.pop();
-
-        if (!first)
-            cout << ", ";
-        first = false;
-
-        if (curr)
-        {
-            cout << curr->data;
-            q.push(curr->left);
-            q.push(curr->right);
+    else {
+        if (root->left == NULL) {
+            Node* temp = root->right;
+            delete root;
+            return temp;
         }
-        else
-        {
-            cout << "N";
+
+        else if (root->right == NULL) {
+            Node* temp = root->left;
+            delete root;
+            return temp;
         }
+
+        Node* temp = findMin(root->right);
+        root->data = temp->data;
+        root->right = deleteNode(root->right, temp->data);
     }
 
-    cout << "]";
+    return root;
+}
+
+void inorder(Node* root) {
+    if (root == NULL)
+        return;
+
+    inorder(root->left);
+    cout << root->data << " ";
+    inorder(root->right);
+}
+
+int main() {
+    Node* root = NULL;
+
+    root = insert(root, 50);
+    root = insert(root, 30);
+    root = insert(root, 70);
+    root = insert(root, 20);
+    root = insert(root, 40);
+    root = insert(root, 60);
+    root = insert(root, 80);
+
+    cout << "BST: ";
+    inorder(root);
+
+    root = deleteNode(root, 30);
+
+    cout << "\nAfter Deletion: ";
+    inorder(root);
 
     return 0;
 }
