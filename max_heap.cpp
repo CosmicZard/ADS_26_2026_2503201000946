@@ -1,50 +1,47 @@
 #include <iostream>
 using namespace std;
 
-void max_heap(int arr[], int n, int i) {
-    n++;
+void max_heap(int arr[], int n) {
+    int i = n - 1;
 
     while (i > 0) {
         int parent = (i - 1) / 2;
+
         if (arr[parent] < arr[i]) {
             swap(arr[parent], arr[i]);
             i = parent;
-        } else {
+        }
+        else {
             break;
         }
     }
 }
-
-void min_heap(int arr[], int n, int i) {
-    n++;
-
-    while (i > 0) {
-        int parent = (i - 1) / 2;
-        if (arr[parent] > arr[i]) {
-            swap(arr[parent], arr[i]);
-            i = parent;
-        } else {
-            break;
-        }
-    }
-}
-
 
 int main() {
-    
-    int arr[100], n, i;
-    cout << "Enter the number of elements: ";
+    int arr[100], n, value;
+
+    cout << "Enter number of elements: ";
     cin >> n;
 
-    cout << "Enter the elements: ";
-    for (i = 0; i < n; i++) {
+    cout << "Enter elements: ";
+    for (int i = 0; i < n; i++) {
         cin >> arr[i];
     }
 
-    for (i = 0; i < n; i++) {
-        max_heap(arr, n, i);
-    }
+    max_heap(arr, n);
 
+    cout << "Enter value to insert: ";
+    cin >> value;
+
+    arr[n] = value;
+    n++;
+
+    max_heap(arr, n);
+
+    cout << "Max Heap: ";
+    for (int i = 0; i < n; i++) {
+        cout << arr[i] << " ";
+    }
 
     return 0;
 }
